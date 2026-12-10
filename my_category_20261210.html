@@ -1,0 +1,1406 @@
+<!doctype html>
+<html lang="en" data-visual-system="radar-unified-v2" data-visual-surface="report" data-visual-page="daily-report">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>My Category Radar - Radar Report</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+  <style>
+    :root {
+      --vs-bg-0: #0b0b0f;
+      --vs-surface-0: rgba(28, 26, 34, 0.86);
+      --vs-surface-1: rgba(36, 33, 43, 0.94);
+      --vs-text: #f4f4f7;
+      --vs-text-muted: rgba(244, 244, 247, 0.76);
+      --vs-text-faint: rgba(244, 244, 247, 0.58);
+      --vs-line: rgba(244, 244, 247, 0.14);
+      --vs-shadow: 0 14px 42px rgba(0,0,0,0.34);
+      --vs-shadow-hover: 0 18px 52px rgba(0,0,0,0.42);
+      --vs-brand: #33d6c5;
+      --vs-brand-strong: #19b591;
+      --vs-accent: #f6c84c;
+      --vs-danger: #ff5b6e;
+      --vs-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+      --vs-font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --bg-page: var(--vs-bg-0);
+      --bg-card: var(--vs-surface-0);
+      --bg-card-strong: var(--vs-surface-1);
+      --text-primary: var(--vs-text);
+      --text-secondary: var(--vs-text-muted);
+      --text-muted: var(--vs-text-faint);
+      --border-subtle: var(--vs-line);
+      --shadow-card: var(--vs-shadow);
+      --shadow-card-hover: var(--vs-shadow-hover);
+      --accent-teal: var(--vs-brand);
+      --accent-blue: #19b591;
+      --accent-yellow: var(--vs-accent);
+      --accent-indigo: #78a2ff;
+      --accent-coral: var(--vs-danger);
+      --accent-green: #5fde84;
+      --accent-orange: #ff9a4a;
+      --error-bg: rgba(255, 91, 110, 0.13);
+      --error-border: rgba(255, 91, 110, 0.28);
+      --error-text: #ff9ca8;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-full: 9999px;
+      --font-mono: var(--vs-font-mono);
+      --font-sans: var(--vs-font-sans);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: var(--font-sans);
+      margin: 0; padding: 0;
+      background: linear-gradient(180deg, var(--bg-page), #121116 58%, #08080b);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+
+    /* Header */
+    .header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 28px; padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .header__info { flex: 1; }
+    .header__title {
+      font-size: 28px; font-weight: 700; color: var(--text-primary);
+      margin: 0 0 4px 0; letter-spacing: -0.02em;
+    }
+    .header__timestamp { font-size: 13px; color: var(--text-muted); }
+    .export-actions { display: flex; gap: 8px; align-items: flex-start; }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin-bottom: 24px;
+    }
+    .quality-panel {
+      background: var(--bg-card); border-radius: var(--radius-md);
+      padding: 20px; box-shadow: var(--shadow-card); margin-bottom: 24px;
+      border-left: 4px solid var(--accent-blue);
+    }
+    .quality-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin-bottom: 16px;
+    }
+    .quality-metric {
+      border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+      padding: 10px 12px; background: rgba(244,244,247,0.04);
+    }
+    .quality-metric__label {
+      display: block; font-size: 11px; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .quality-metric__value {
+      display: block; font-size: 20px; font-weight: 700; color: var(--text-primary);
+      margin-top: 2px;
+    }
+    .quality-list { margin: 10px 0 0 18px; padding: 0; color: var(--text-secondary); font-size: 13px; }
+    .quality-list li { margin: 5px 0; }
+    .extra-section {
+      background: var(--bg-card); border-radius: var(--radius-md);
+      padding: 20px; box-shadow: var(--shadow-card); margin-bottom: 24px;
+    }
+    .extra-section__header { margin-bottom: 12px; }
+    .extra-section__title { margin: 0; font-size: 18px; font-weight: 600; }
+    .extra-section__subtitle { margin: 6px 0 0; color: var(--text-muted); font-size: 13px; }
+    .extra-section__badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+    .extra-section__body { display: flex; flex-direction: column; gap: 14px; }
+    .extra-section__body p { margin: 0; color: var(--text-secondary); font-size: 13px; line-height: 1.6; }
+    .extra-section__body .metric-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px;
+    }
+    .extra-section__body .metric-card {
+      border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+      padding: 10px 12px; background: rgba(244,244,247,0.04);
+    }
+    .extra-section__body .metric-card span { display: block; font-size: 11px; color: var(--text-muted); }
+    .extra-section__body .metric-card strong { display: block; margin-top: 4px; font-size: 20px; }
+    .extra-section__body .inline-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .extra-section__body .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .extra-section__body .data-table th,
+    .extra-section__body .data-table td { border-top: 1px solid var(--border-subtle); padding: 8px; text-align: left; vertical-align: top; }
+    .extra-section__body ul { margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: 13px; line-height: 1.55; }
+    .extra-section__body code { font-family: var(--font-mono); font-size: 12px; }
+    .stat-card {
+      background: var(--bg-card); border-radius: var(--radius-md);
+      padding: 20px; box-shadow: var(--shadow-card);
+      border-left: 4px solid var(--accent-teal);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .stat-card:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-1px); }
+    .stat-card--blue { border-left-color: var(--accent-blue); }
+    .stat-card--yellow { border-left-color: var(--accent-yellow); }
+    .stat-card--indigo { border-left-color: var(--accent-indigo); }
+    .stat-card__label {
+      font-size: 12px; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;
+    }
+    .stat-card__value { font-size: 28px; font-weight: 700; color: var(--text-primary); }
+
+    /* Errors */
+    .error-alert {
+      background: var(--error-bg); border: 1px solid var(--error-border);
+      border-radius: var(--radius-md); padding: 16px; margin-bottom: 24px;
+    }
+    .error-alert__title { font-weight: 600; color: var(--error-text); margin: 0 0 8px 0; }
+    .error-alert__item { font-size: 13px; color: var(--error-text); margin: 4px 0; }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--bg-card); border-radius: var(--radius-md);
+      padding: 16px; margin-bottom: 24px;
+      box-shadow: var(--shadow-card); min-height: 20px;
+    }
+
+
+    /* Filter Controls */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .filter-bar select, .filter-bar input {
+      font-family: inherit; font-size: 13px; padding: 8px 12px;
+      border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+      background: var(--bg-card); color: var(--text-primary);
+      outline: none; min-width: 140px;
+    }
+    .filter-bar select:focus, .filter-bar input:focus {
+      border-color: var(--accent-teal); box-shadow: 0 0 0 2px rgba(51,214,197,0.2);
+    }
+    .filter-bar input[type="date"] { min-width: 130px; }
+    .filter-bar input[type="search"] { min-width: 200px; }
+    .filter-status {
+      font-size: 12px; color: var(--text-muted); width: 100%; margin-top: 4px;
+    }
+    .filter-clear {
+      font-size: 12px; color: var(--accent-blue); cursor: pointer;
+      background: none; border: none; font-family: inherit; padding: 4px 8px;
+    }
+    .filter-clear:hover { text-decoration: underline; }
+    /* Export Button */
+    .btn-export {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: var(--radius-sm);
+      background: var(--accent-teal); color: #06110f;
+      font-size: 13px; font-weight: 500; border: none;
+      cursor: pointer; font-family: inherit;
+      transition: background 0.2s;
+    }
+    .btn-export:hover { background: #2bc4b4; }
+    .btn-export:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Section Headers */
+    .section-title {
+      font-size: 18px; font-weight: 600; color: var(--text-primary);
+      margin: 32px 0 16px 0; letter-spacing: -0.01em;
+    }
+
+    /* Chart Cards */
+    .charts-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 16px; margin-bottom: 24px;
+    }
+    @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+    .chart-card {
+      background: var(--bg-card); border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card); overflow: hidden;
+    }
+    .chart-card__header {
+      padding: 14px 20px; border-bottom: 1px solid var(--border-subtle);
+    }
+    .chart-card__title {
+      font-size: 13px; font-weight: 600; color: var(--text-secondary);
+      text-transform: uppercase; letter-spacing: 0.04em; margin: 0;
+    }
+    .chart-card__body { padding: 16px; height: 280px; position: relative; }
+
+    /* Entity Pills */
+    .entity-section {
+      background: var(--bg-card); border-radius: var(--radius-md);
+      padding: 20px; box-shadow: var(--shadow-card); margin-bottom: 24px;
+    }
+    .pill {
+      display: inline-block; padding: 4px 12px; border-radius: var(--radius-full);
+      background: rgba(51,214,197,0.12); color: var(--accent-teal);
+      font-size: 13px; font-weight: 500; margin: 3px 4px 3px 0;
+    }
+
+    /* Article Cards */
+    .articles-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .article-card {
+      background: var(--bg-card); border-radius: var(--radius-md);
+      padding: 20px; box-shadow: var(--shadow-card);
+      transition: box-shadow 0.2s;
+    }
+    .article-card:hover { box-shadow: var(--shadow-card-hover); }
+    .article-card__title {
+      font-size: 15px; font-weight: 600; line-height: 1.4; margin: 0 0 8px 0;
+    }
+    .article-card__title a { color: var(--text-primary); text-decoration: none; }
+    .article-card__title a:hover { color: var(--accent-blue); text-decoration: underline; }
+    .article-card__meta {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .source-badge {
+      display: inline-flex; padding: 2px 10px; border-radius: var(--radius-full);
+      background: rgba(25,181,145,0.12); color: var(--accent-teal);
+      font-size: 11px; font-weight: 500;
+    }
+    .article-card__date { font-size: 12px; color: var(--text-muted); }
+    .article-card__summary {
+      font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin: 0 0 10px 0;
+    }
+    .chip {
+      display: inline-block; padding: 3px 10px; border-radius: var(--radius-sm);
+      font-size: 11px; font-weight: 500; margin: 2px 4px 2px 0;
+      background: rgba(120,162,255,0.15); color: #b9c9ff;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center; padding: 48px 24px;
+      background: var(--bg-card); border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+    }
+    .empty-state__icon { font-size: 36px; margin-bottom: 12px; }
+    .empty-state__title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .empty-state__message { font-size: 13px; color: var(--text-muted); }
+
+    /* Footer */
+    .footer {
+      margin-top: 40px; padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center; font-size: 13px; color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header__info">
+        <h1 class="header__title">My Category Radar</h1>
+        <div class="header__timestamp">Generated 2026-12-10T11:54:09.374677+00:00 UTC</div>
+      </div>
+      <div id="export-actions" class="export-actions"><button class="btn-export" id="btn-csv" onclick="exportCSV()">Export CSV</button></div>
+    </header>
+
+    <!-- Summary Cards -->
+    <div class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-card__label">Sources</div>
+        <div class="stat-card__value">1</div>
+      </div>
+      <div class="stat-card stat-card--blue">
+        <div class="stat-card__label">Collected</div>
+        <div class="stat-card__value">10</div>
+      </div>
+      <div class="stat-card stat-card--yellow">
+        <div class="stat-card__label">Entity Hits</div>
+        <div class="stat-card__value">0</div>
+      </div>
+      <div class="stat-card stat-card--indigo">
+        <div class="stat-card__label">Window (days)</div>
+        <div class="stat-card__value">7</div>
+      </div>
+    </div>
+
+    <!-- Errors -->
+    
+
+    <!-- Filter Bar (placeholder for Task 6) -->
+    <div id="filter-bar" class="filter-bar">
+      <select id="filter-entity" aria-label="Filter by entity"><option value="">All Entities</option></select>
+      <select id="filter-source" aria-label="Filter by source"><option value="">All Sources</option></select>
+      <input type="date" id="filter-date-from" aria-label="From date" title="From date">
+      <input type="date" id="filter-date-to" aria-label="To date" title="To date">
+      <input type="search" id="filter-search" placeholder="Search titles & summaries..." aria-label="Search articles">
+      <button class="filter-clear" id="filter-clear" onclick="clearFilters()" style="display:none">Clear all</button>
+      <div class="filter-status" id="filter-status"></div>
+    </div>
+
+    <!-- Charts -->
+    <h2 class="section-title">Analytics</h2>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-card__header"><h3 class="chart-card__title">Entity Distribution</h3></div>
+        <div class="chart-card__body"><canvas id="chartEntities"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card__header"><h3 class="chart-card__title">Article Timeline</h3></div>
+        <div class="chart-card__body"><canvas id="chartTimeline"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card__header"><h3 class="chart-card__title">Source Distribution</h3></div>
+        <div class="chart-card__body"><canvas id="chartSources"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card__header"><h3 class="chart-card__title">Data Freshness</h3></div>
+        <div class="chart-card__body"><canvas id="chartFreshness"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card__header"><h3 class="chart-card__title">Entity Extraction Rate</h3></div>
+        <div class="chart-card__body"><canvas id="chartEntityRate"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card__header"><h3 class="chart-card__title">Source Health</h3></div>
+        <div class="chart-card__body"><canvas id="chartSourceHealth"></canvas></div>
+      </div>
+    </div>
+
+    
+
+    
+
+    <!-- Entity Hits -->
+    
+
+    <!-- Articles -->
+    <h2 class="section-title" id="articles-heading">Recent Articles</h2>
+    <div class="articles-grid" id="articles-list">
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/" target="_blank" rel="noopener noreferrer">APOD: 2026 December 10 – Toward the Galactic Center Roman</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-10</span>
+          
+        </div>
+        <div class="article-card__summary">APOD Science APOD APOD: 2026 December 10 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photog…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/earth/earth-observatory/a-wet-turnaround-for-the-four-corners/" target="_blank" rel="noopener noreferrer">A Wet Turnaround for the Four Corners</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-10</span>
+          
+        </div>
+        <div class="article-card__summary">Satellite-based groundwater maps show how quickly fall rains reversed drought in much of the Southwest.</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/learning-resources/science-activation/nasa-science-activation-program-supports-young-scientists-from-kindergarten-through-life/" target="_blank" rel="noopener noreferrer">NASA Science Activation Program Supports Young Scientists from Kindergarten Through Life</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-09</span>
+          
+        </div>
+        <div class="article-card__summary">In 2012, kindergartner Teslin Brannan, who grew up in a small rural community nestled against the boreal forest of interior Alaska, began her participation in a schoolwide 10-year environmental impact/water quality study…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-engineering-support-contract/" target="_blank" rel="noopener noreferrer">NASA Awards Moon Base Transportation Engineering Support Contract</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-09</span>
+          
+        </div>
+        <div class="article-card__summary">NASA has selected a.i. solutions Inc. to provide engineering and mission operations support to the Moon Base Transportation Office at the agency’s Kennedy Space Center in Florida. The office works with commercial provide…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/earth/nasa-upgrades-weather-models-for-weeks-months-ahead/" target="_blank" rel="noopener noreferrer">NASA Upgrades Weather Models for Weeks, Months Ahead</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-09</span>
+          
+        </div>
+        <div class="article-card__summary">NASA’s newly upgraded modeling system uses satellite observations and a cutting-edge atmosphere-ocean model to help bridge a gap in our weather knowledge.</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://www.nasa.gov/news-release/nasa-invites-media-to-artemis-iii-short-stack-tanking-test/" target="_blank" rel="noopener noreferrer">NASA Invites Media to Artemis III Short Stack Tanking Test</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-09</span>
+          
+        </div>
+        <div class="article-card__summary">Media accreditation is open for activities surrounding NASA’s Artemis III short stack tanking test at the agency’s Kennedy Space Center in Florida. This is the second SLS (Space Launch System) rocket NASA will send to th…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/" target="_blank" rel="noopener noreferrer">NASA’s Chandra Confirms Record-Breaking Black Hole Pair</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-09</span>
+          
+        </div>
+        <div class="article-card__summary">Astronomers found direct evidence for the tightest orbiting pair of supermassive black holes in the young universe using NASA’s Chandra X-ray Observatory, according to new research published Wednesday. These cosmic giant…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://www.nasa.gov/centers-and-facilities/johnson/texas-am-university-opens-space-institute-near-nasa-johnson/" target="_blank" rel="noopener noreferrer">Texas A&M University Opens Space Institute Near NASA Johnson</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-09</span>
+          
+        </div>
+        <div class="article-card__summary">The future of space exploration is taking shape in Houston.   The Texas A&M University Space Institute opened on Nov. 20 at Exploration Park near NASA’s Johnson Space Center, bringing together academia, government, and i…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://www.nasa.gov/image-article/a-colorful-view-from-the-international-space-station/" target="_blank" rel="noopener noreferrer">A Colorful View from the International Space Station</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-09</span>
+          
+        </div>
+        <div class="article-card__summary">The colorful lights of fishing boats and cities across Southeast Asia illuminate this Nov. 28, 2026, long exposure photograph from the International Space Station as it orbited above Earth. Earth observations from the sp…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://www.nasa.gov/news-release/nasa-missions-benefit-us-economy-with-jobs-new-technologies/" target="_blank" rel="noopener noreferrer">NASA Missions Benefit US Economy with Jobs, New Technologies</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-09</span>
+          
+        </div>
+        <div class="article-card__summary">NASA’s activities generated more than $73.7 billion in total economic output and supported an estimated 271,315 jobs across the United States during fiscal year 2025 (FY25), according to a new report released Wednesday. …</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/image-article/apod-2026-december-9-gaia-discovers-thousands-of-potential-exoplanets/" target="_blank" rel="noopener noreferrer">APOD: 2026 December 9 – Gaia Discovers Thousands of Potential Exoplanets</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-09</span>
+          
+        </div>
+        <div class="article-card__summary">APOD Science APOD APOD: 2026 December 9 – Gaia… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or ph…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/earth/earth-observatory/hunting-for-hidden-fires-in-the-amazon/" target="_blank" rel="noopener noreferrer">Hunting for Hidden Fires in the Amazon</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-09</span>
+          
+        </div>
+        <div class="article-card__summary">NASA scientists are supplementing key fire-monitoring systems by digging deep into satellite data and finding fires that are smaller, cooler, and harder-to-spot.</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/blog/perseverance-update-when-hearing-hoofbeats-think-zebras/" target="_blank" rel="noopener noreferrer">Perseverance Update: When Hearing Hoofbeats, Think… Zebras</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-09</span>
+          
+        </div>
+        <div class="article-card__summary">Written by Hayley O’Vell, Ph.D. student at Purdue University Date: Dec. 7, 2026 In March of this year, Perseverance discovered stripes on several tiny grains exposed on the “Arathusa” outcrop. At the time, the rover was …</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://www.nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat/" target="_blank" rel="noopener noreferrer">NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-08</span>
+          
+        </div>
+        <div class="article-card__summary">Marking the first major partnership agreement since announcing the Moon Base earlier this year, NASA signed an agreement with the Italian Space Agency (ASI) on Tuesday for the design and development of a lunar habitation…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/earth/earth-observatory/december-2026-satellite-puzzler/" target="_blank" rel="noopener noreferrer">December 2026 Satellite Puzzler</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-08</span>
+          
+        </div>
+        <div class="article-card__summary">Your challenge is to tell us the location of the satellite image and why it is interesting.</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://www.nasa.gov/news-release/nasa-selects-first-vendors-for-space-weather-constellation/" target="_blank" rel="noopener noreferrer">NASA Selects First Vendors for Space Weather Constellation</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-08</span>
+          
+        </div>
+        <div class="article-card__summary">The first vendors to work with NASA’s reformulated Geospace Dynamics Constellation mission are Rocket Lab and Impulse Space, the agency announced Tuesday. Two complementary projects called Sword and Shield will take meas…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/photojournal/nasas-perseverance-views-layered-slopes-of-singing-canyon/" target="_blank" rel="noopener noreferrer">NASA’s Perseverance Views Layered Slopes of ‘Singing Canyon’</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-08</span>
+          
+        </div>
+        <div class="article-card__summary">Description NASA’s Perseverance Mars rover captured this mosaic looking toward the layered slopes of an area nicknamed “Singing Canyon.” Bands of light-toned rocky outcrops and boulders trace across the broad, rising hil…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/" target="_blank" rel="noopener noreferrer">NASA’s IMAP Reveals New Structures at Solar System’s Edge</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-08</span>
+          
+        </div>
+        <div class="article-card__summary">Summary Results from the first six months of NASA’s IMAP (Interstellar Mapping and Acceleration Probe) mission reveal new structures and details about the shape of the heliosphere — the giant, windsock-shaped bubble crea…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/photojournal/nasas-perseverance-views-boulder-strewn-idubi-region/" target="_blank" rel="noopener noreferrer">NASA’s Perseverance Views Boulder-Strewn ‘Idubi’ Region</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-08</span>
+          
+        </div>
+        <div class="article-card__summary">Description NASA’s Perseverance Mars rover captured this mosaic looking toward a rocky area nicknamed “Idubi.” The composite was generated using 88 images taken by the rover’s Mastcam-Z instrument on Feb. 5, 2026, the 1,…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/photojournal/perseverance-captures-close-up-of-mafotini-impact-breccia/" target="_blank" rel="noopener noreferrer">Perseverance Captures Close-Up of ‘Mafotini’ Impact Breccia</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-08</span>
+          
+        </div>
+        <div class="article-card__summary">Description NASA’s Perseverance Mars rover captured this close-up view of a rock target nicknamed “Mafotini” on Oct. 4, 2026, the 1,999th Martian day, or sol, of the mission. The image was taken by the WATSON (Wide Angle…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/" target="_blank" rel="noopener noreferrer">APOD: 2026 December 8 – Carina Nebula Complex from Roman Space Telescope</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-08</span>
+          
+        </div>
+        <div class="article-card__summary">APOD Science APOD APOD: 2026 December 8 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photogr…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/" target="_blank" rel="noopener noreferrer">NASA’s Roman Space Telescope First Images Revealed</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-07</span>
+          
+        </div>
+        <div class="article-card__summary">NASA administrator Jared Isaacman presents one of the first images from NASA’s Nancy Grace Roman Space Telescope to the American Geophysical Union (AGU) audience in this Dec. 7, 2026, photo. The billion-pixel image of th…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/" target="_blank" rel="noopener noreferrer">NASA Releases First Images From Nancy Grace Roman Space Telescope</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-07</span>
+          
+        </div>
+        <div class="article-card__summary">Seven new views from NASA’s Nancy Grace Roman Space Telescope showcase the power of rapidly surveying the universe in high resolution and prove new technologies that ultimately will be used to directly image planets outs…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-image-of-orion-nebula-showcases-widespread-star-birth/" target="_blank" rel="noopener noreferrer">NASA’s Roman Image of Orion Nebula Showcases Widespread Star Birth</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-07</span>
+          
+        </div>
+        <div class="article-card__summary">Explore Roman’s Orion image to learn how the observatory extends the patchwork of small, high-res windows from previous telescopes over the entire nebula, revealing more of the star factory’s cosmic ecosystem with crisp …</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/" target="_blank" rel="noopener noreferrer">NASA’s Roman Reveals Milky Way Heart, Home of Monster Black Hole</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-07</span>
+          
+        </div>
+        <div class="article-card__summary">A new image from NASA’s Nancy Grace Roman Space Telescope showcases a large chunk of the band of the Milky Way, our edge-on view of our own spiral galaxy. The mosaic released Monday is a snapshot of future Milky Way movi…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-cosmic-confetti-sprinkled-in-distant-galaxy-cluster/" target="_blank" rel="noopener noreferrer">NASA’s Roman Reveals Cosmic Confetti Sprinkled in Distant Galaxy Cluster</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-07</span>
+          
+        </div>
+        <div class="article-card__summary">With just a single snapshot, Roman revealed an incredibly rich new view of Abell 3128, a cluster of galaxies over 800 million light-years away.</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/missions/roman-space-telescope/in-single-new-image-nasas-roman-captures-galaxy-in-flux/" target="_blank" rel="noopener noreferrer">In Single New Image, NASA’s Roman Captures Galaxy in Flux</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-07</span>
+          
+        </div>
+        <div class="article-card__summary">On the outskirts of the Fornax Cluster, a new member galaxy shows signs of a turbulent move into the cosmic neighborhood in this Roman image.</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-successfully-masks-glare-of-nearby-star-beta-carinae/" target="_blank" rel="noopener noreferrer">NASA’s Roman Successfully Masks Glare of Nearby Star Beta Carinae</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-07</span>
+          
+        </div>
+        <div class="article-card__summary">See a display of the starlight suppressing prowess from NASA’s Nancy Grace Roman Space Telescope. Using the Coronagraph Instrument, astronomers cancelled out nearly all of the light from nearby star Beta Carinae.</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-captures-oddball-stars-blinking-in-large-magellanic-cloud/" target="_blank" rel="noopener noreferrer">NASA’s Roman Captures Oddball Stars Blinking in Large Magellanic Cloud</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-07</span>
+          
+        </div>
+        <div class="article-card__summary">The Large Magellanic Cloud, imaged here by NASA’s Nancy Grace Roman Space Telescope, is a satellite galaxy of our Milky Way. The Roman team targeted it for calibration purposes, and then spent a little extra observation …</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-sees-stellar-melting-pot-in-carina-nebula-complex/" target="_blank" rel="noopener noreferrer">NASA’s Roman Sees Stellar Melting Pot in Carina Nebula Complex</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-07</span>
+          
+        </div>
+        <div class="article-card__summary">Explore this billion-pixel image taken by NASA’s Nancy Grace Roman Space Telescope, capturing a star-studded section of the Carina Nebula Complex. Roman assembled this high-resolution mini mosaic in just 9 hours.</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/image-article/apod-2026-december-6-parker-sounds-of-the-solar-wind/" target="_blank" rel="noopener noreferrer">APOD: 2026 December 6: Parker: Sounds of the Solar Wind</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-06</span>
+          
+        </div>
+        <div class="article-card__summary">APOD Science APOD APOD: 2026 December 6: Parker:… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or …</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/" target="_blank" rel="noopener noreferrer">APOD: 2026 December 5 – MESSENGER’s First Day</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-05</span>
+          
+        </div>
+        <div class="article-card__summary">APOD Science APOD APOD: 2026 December 5 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photogr…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/blog/sols-5091-5096-the-little-camera-that-could/" target="_blank" rel="noopener noreferrer">Sols 5091-5096: The Little Camera That Could</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-05</span>
+          
+        </div>
+        <div class="article-card__summary">Written by Michelle Minitti, MAHLI Deputy Principal Investigator Earth planning date: Friday, Dec. 4, 2026 When Curiosity descended into Gale Crater more than 14 years ago, a small camera on the underbelly of the rover —…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/" target="_blank" rel="noopener noreferrer">Artemis III Crew Inspects Orion</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-04</span>
+          
+        </div>
+        <div class="article-card__summary">In this Nov. 17, 2026, photo, NASA astronauts Randy Bresnick (left) and Frank Rubio (middle left), ESA (European Space Agency) astronaut Luca Parmitano (middle right), and NASA astronaut Andre Douglas (right) smile as th…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://www.nasa.gov/news-release/nasa-italy-to-provide-update-on-moon-base-plans/" target="_blank" rel="noopener noreferrer">NASA, Italy to Provide Update on Moon Base Plans</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-04</span>
+          
+        </div>
+        <div class="article-card__summary">NASA will participate in Italian Space Day, hosted by the Embassy of Italy in Washington on Tuesday, Dec. 8, to share progress toward a sustained presence on the lunar surface with international and commercial partners. …</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://www.nasa.gov/technology/space-comms/nasa-volunteers-tracked-artemis-ii-could-help-future-missions/" target="_blank" rel="noopener noreferrer">NASA Volunteers Tracked Artemis II, Could Help Future Missions</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-04</span>
+          
+        </div>
+        <div class="article-card__summary">As NASA prepares for future Artemis missions and a sustained human presence on the Moon, the agency is evaluating new ways to expand the capabilities that keep spacecraft connected to Earth. An analysis of data collected…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/image-article/apod-2026-december-4-northern-mercury-from-bepicolombo/" target="_blank" rel="noopener noreferrer">APOD: 2026 December 4 – Northern Mercury from BepiColombo</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-04</span>
+          
+        </div>
+        <div class="article-card__summary">APOD Science APOD APOD: 2026 December 4 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss   APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photogr…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/earth/earth-observatory/major-storm-soaks-southern-california/" target="_blank" rel="noopener noreferrer">Major Storm Soaks Southern California</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-04</span>
+          
+        </div>
+        <div class="article-card__summary">A low-pressure system intensified over record-warm coastal waters and delivered extreme rainfall to coastal, mountain, and desert regions.</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://www.nasa.gov/news-release/nasa-head-of-human-spaceflight-lori-glaze-to-retire-after-19-years/" target="_blank" rel="noopener noreferrer">NASA Head of Human Spaceflight Lori Glaze to Retire After 19 Years</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-03</span>
+          
+        </div>
+        <div class="article-card__summary">Dr. Lori Glaze, associate administrator for the Human Spaceflight Mission Directorate (HSMD) at NASA Headquarters in Washington, will retire, effective Thursday, Dec. 31. She has served the agency for more than 19 years.…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://science.nasa.gov/earth/pixels-parcels-managing-new-mexicos-water-with-landsat/" target="_blank" rel="noopener noreferrer">Pixels & Parcels – Managing New Mexico’s Water with Landsat</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-03</span>
+          
+        </div>
+        <div class="article-card__summary">When water is scarce, knowing exactly how it’s been used can make all the difference.</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://www.nasa.gov/general/first-portion-nasa-hybrid-jet-engine-project/" target="_blank" rel="noopener noreferrer">First Portion of NASA Hybrid Jet Engine Project Yields Successes</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-03</span>
+          
+        </div>
+        <div class="article-card__summary">For years, NASA has worked with industry partners to enable a hybrid aircraft engine that runs more efficiently than modern best-in-class engines. Now, with the work at the halfway point, NASA is entering a new phase of …</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://www.nasa.gov/centers-and-facilities/armstrong/i-am-artemis-patricia-ortiz/" target="_blank" rel="noopener noreferrer">I Am Artemis: Patricia Ortiz</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-03</span>
+          
+        </div>
+        <div class="article-card__summary">When the Orion capsule reentered Earth’s atmosphere during the historic Artemis II test flight, Patricia Ortiz was focused on the heat shield. Her team designed a system to collect shock-layer radiation data during atmos…</div>
+        
+      </div>
+      
+      <div class="article-card">
+        <div class="article-card__title">
+          <a href="https://www.nasa.gov/image-article/astronaut-installs-irosa/" target="_blank" rel="noopener noreferrer">Astronaut Installs IROSA</a>
+        </div>
+        <div class="article-card__meta">
+          <span class="source-badge">NASA News RSS</span>
+          
+          <span class="article-card__date">2026-12-03</span>
+          
+        </div>
+        <div class="article-card__summary">NASA astronaut Anil Menon installs an undeployed International Space Station Roll-Out Solar Array (IROSA) panel on the station’s exterior in this Nov. 5. 2026, photo. This final IROSA, in conjunction with seven others, i…</div>
+        
+      </div>
+      
+      
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      Radar Report — generated 2026-12-10T11:54:09.374677+00:00 UTC
+    </footer>
+  </div>
+
+  <!-- Data blocks -->
+  <script id="articles-data" type="application/json">[{"collected_at": "2026-12-10T11:54:09.318088", "link": "https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/", "matched_entities": {}, "published": "2026-12-10T05:05:00", "published_at": "2026-12-10T05:05:00", "source": "NASA News RSS", "summary": "APOD Science APOD APOD: 2026 December 10 \u2013\u2026 Today\u2019s APOD Archive Submissions Index Search Calendar RSS Education About Discuss \u00a0 APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Toward the Galactic [\u2026]", "title": "APOD: 2026 December 10 \u2013 Toward the Galactic Center Roman"}, {"collected_at": "2026-12-10T11:54:09.318088", "link": "https://science.nasa.gov/earth/earth-observatory/a-wet-turnaround-for-the-four-corners/", "matched_entities": {}, "published": "2026-12-10T05:01:00", "published_at": "2026-12-10T05:01:00", "source": "NASA News RSS", "summary": "Satellite-based groundwater maps show how quickly fall rains reversed drought in much of the Southwest.", "title": "A Wet Turnaround for the Four Corners"}, {"collected_at": "2026-12-10T11:54:09.318088", "link": "https://science.nasa.gov/learning-resources/science-activation/nasa-science-activation-program-supports-young-scientists-from-kindergarten-through-life/", "matched_entities": {}, "published": "2026-12-09T23:16:19", "published_at": "2026-12-09T23:16:19", "source": "NASA News RSS", "summary": "In 2012, kindergartner Teslin Brannan, who grew up in a small rural community nestled against the boreal forest of interior Alaska, began her participation in a schoolwide 10-year environmental impact/water quality study of the Piledriver Slough. As a young student at a school focused on place-based learning, contributing to this study \u2013 which was part [\u2026]", "title": "NASA Science Activation Program Supports Young Scientists from Kindergarten Through Life"}, {"collected_at": "2026-12-10T11:54:09.318088", "link": "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-engineering-support-contract/", "matched_entities": {}, "published": "2026-12-09T21:58:09", "published_at": "2026-12-09T21:58:09", "source": "NASA News RSS", "summary": "NASA has selected a.i. solutions Inc. to provide engineering and mission operations support to the Moon Base Transportation Office at the agency\u2019s Kennedy Space Center in Florida. The office works with commercial providers to deliver the equipment and supplies needed to build and sustain the Moon Base. The Moon Base Transportation Engineering Support (TENS) award [\u2026]", "title": "NASA Awards Moon Base Transportation Engineering Support Contract"}, {"collected_at": "2026-12-10T11:54:09.318088", "link": "https://science.nasa.gov/earth/nasa-upgrades-weather-models-for-weeks-months-ahead/", "matched_entities": {}, "published": "2026-12-09T20:41:16", "published_at": "2026-12-09T20:41:16", "source": "NASA News RSS", "summary": "NASA\u2019s newly upgraded modeling system uses satellite observations and a cutting-edge atmosphere-ocean model to help bridge a gap in our weather knowledge.", "title": "NASA Upgrades Weather Models for Weeks, Months Ahead"}, {"collected_at": "2026-12-10T11:54:09.318088", "link": "https://www.nasa.gov/news-release/nasa-invites-media-to-artemis-iii-short-stack-tanking-test/", "matched_entities": {}, "published": "2026-12-09T19:47:42", "published_at": "2026-12-09T19:47:42", "source": "NASA News RSS", "summary": "Media accreditation is open for activities surrounding NASA\u2019s Artemis III short stack tanking test at the agency\u2019s Kennedy Space Center in Florida. This is the second SLS (Space Launch System) rocket NASA will send to the launch pad this year, following its successful Artemis II mission in April. The short stack consists of the core [\u2026]", "title": "NASA Invites Media to Artemis III Short Stack Tanking Test"}, {"collected_at": "2026-12-10T11:54:09.318088", "link": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/", "matched_entities": {}, "published": "2026-12-09T19:46:11", "published_at": "2026-12-09T19:46:11", "source": "NASA News RSS", "summary": "Astronomers found direct evidence for the tightest orbiting pair of supermassive black holes in the young universe using NASA\u2019s Chandra X-ray Observatory, according to new research published Wednesday. These cosmic giants appear to be only 570 light-years apart, which is the smallest separation of any confirmed black hole pair at its distance, when the universe [\u2026]", "title": "NASA\u2019s Chandra Confirms Record-Breaking Black Hole Pair"}, {"collected_at": "2026-12-10T11:54:09.318088", "link": "https://www.nasa.gov/centers-and-facilities/johnson/texas-am-university-opens-space-institute-near-nasa-johnson/", "matched_entities": {}, "published": "2026-12-09T19:26:45", "published_at": "2026-12-09T19:26:45", "source": "NASA News RSS", "summary": "The future of space exploration is taking shape in Houston.\u00a0\u00a0 The Texas A\u0026M University Space Institute opened on Nov. 20 at Exploration Park near NASA\u2019s Johnson Space Center, bringing together academia, government, and industry partners to advance human spaceflight.\u00a0 The institute is the first building at Exploration Park, a 240-acre development outside Johnson\u2019s gates designed [\u2026]", "title": "Texas A\u0026M University Opens Space Institute Near NASA Johnson"}, {"collected_at": "2026-12-10T11:54:09.318088", "link": "https://www.nasa.gov/image-article/a-colorful-view-from-the-international-space-station/", "matched_entities": {}, "published": "2026-12-09T18:50:48", "published_at": "2026-12-09T18:50:48", "source": "NASA News RSS", "summary": "The colorful lights of fishing boats and cities across Southeast Asia illuminate this Nov. 28, 2026, long exposure photograph from the International Space Station as it orbited above Earth. Earth observations from the space station let us see how our planet changes over time. In combination with NASA-developed technologies, these observations provide the foundation needed [\u2026]", "title": "A Colorful View from the International Space Station"}, {"collected_at": "2026-12-10T11:54:09.318088", "link": "https://www.nasa.gov/news-release/nasa-missions-benefit-us-economy-with-jobs-new-technologies/", "matched_entities": {}, "published": "2026-12-09T18:14:54", "published_at": "2026-12-09T18:14:54", "source": "NASA News RSS", "summary": "NASA\u2019s activities generated more than $73.7 billion in total economic output and supported an estimated 271,315 jobs across the United States during fiscal year 2025 (FY25), according to a new report released Wednesday. The agency\u2019s fourth economic impact report also shows that, with an investment of less than one-half of 1% of the federal budget, [\u2026]", "title": "NASA Missions Benefit US Economy with Jobs, New Technologies"}, {"collected_at": "2026-12-09T08:21:04.849548", "link": "https://science.nasa.gov/image-article/apod-2026-december-9-gaia-discovers-thousands-of-potential-exoplanets/", "matched_entities": {}, "published": "2026-12-09T05:05:00", "published_at": "2026-12-09T05:05:00", "source": "NASA News RSS", "summary": "APOD Science APOD APOD: 2026 December 9 \u2013 Gaia\u2026 Today\u2019s APOD Archive Submissions Index Search Calendar RSS Education About Discuss \u00a0 APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. To view [\u2026]", "title": "APOD: 2026 December 9 \u2013 Gaia Discovers Thousands of Potential Exoplanets"}, {"collected_at": "2026-12-09T08:21:04.849548", "link": "https://science.nasa.gov/earth/earth-observatory/hunting-for-hidden-fires-in-the-amazon/", "matched_entities": {}, "published": "2026-12-09T05:01:00", "published_at": "2026-12-09T05:01:00", "source": "NASA News RSS", "summary": "NASA scientists are supplementing key fire-monitoring systems by digging deep into satellite data and finding fires that are smaller, cooler, and harder-to-spot.", "title": "Hunting for Hidden Fires in the Amazon"}, {"collected_at": "2026-12-09T08:21:04.849548", "link": "https://science.nasa.gov/blog/perseverance-update-when-hearing-hoofbeats-think-zebras/", "matched_entities": {}, "published": "2026-12-09T02:03:37", "published_at": "2026-12-09T02:03:37", "source": "NASA News RSS", "summary": "Written by Hayley O\u2019Vell, Ph.D. student at Purdue University Date: Dec. 7, 2026 In March of this year, Perseverance discovered stripes on several tiny grains exposed on the \u201cArathusa\u201d outcrop. At the time, the rover was investigating Arathusa as a part of its exploration of the wider \u201cLac de Charmes\u201d region. Using its Remote Micro-Imager, [\u2026]", "title": "Perseverance Update: When Hearing Hoofbeats, Think\u2026 Zebras"}, {"collected_at": "2026-12-09T08:21:04.849548", "link": "https://www.nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat/", "matched_entities": {}, "published": "2026-12-08T22:09:10", "published_at": "2026-12-08T22:09:10", "source": "NASA News RSS", "summary": "Marking the first major partnership agreement since announcing the Moon Base earlier this year, NASA signed an agreement with the Italian Space Agency (ASI) on Tuesday for the design and development of a lunar habitation module. NASA Administrator Jared Isaacman and ASI Special Commissioner and Ambassador Mario Cospito signed the agreement during Italian Space Day [\u2026]", "title": "NASA, Italian Space Agency Partner to Build, Launch Moon Base Habitat"}, {"collected_at": "2026-12-09T08:21:04.849548", "link": "https://science.nasa.gov/earth/earth-observatory/december-2026-satellite-puzzler/", "matched_entities": {}, "published": "2026-12-08T22:08:54", "published_at": "2026-12-08T22:08:54", "source": "NASA News RSS", "summary": "Your challenge is to tell us the location of the satellite image and why it is interesting.", "title": "December 2026 Satellite Puzzler"}, {"collected_at": "2026-12-09T08:21:04.849548", "link": "https://www.nasa.gov/news-release/nasa-selects-first-vendors-for-space-weather-constellation/", "matched_entities": {}, "published": "2026-12-08T21:00:31", "published_at": "2026-12-08T21:00:31", "source": "NASA News RSS", "summary": "The first vendors to work with NASA\u2019s reformulated Geospace Dynamics Constellation mission are Rocket Lab and Impulse Space, the agency announced Tuesday. Two complementary projects called Sword and Shield will take measurements of space weather as it manifests in very low Earth orbit, helping scientists and mission operators better protect our society from its harmful [\u2026]", "title": "NASA Selects First Vendors for Space Weather Constellation"}, {"collected_at": "2026-12-09T08:21:04.849548", "link": "https://science.nasa.gov/photojournal/nasas-perseverance-views-layered-slopes-of-singing-canyon/", "matched_entities": {}, "published": "2026-12-08T18:04:11", "published_at": "2026-12-08T18:04:11", "source": "NASA News RSS", "summary": "Description NASA\u2019s Perseverance Mars rover captured this mosaic looking toward the layered slopes of an area nicknamed \u201cSinging Canyon.\u201d Bands of light-toned rocky outcrops and boulders trace across the broad, rising hillside above a darker, wind-rippled lower slope, where a curving pair of Perseverance\u2019s wheel tracks is visible at lower left. The panorama is\u00a0composed of [\u2026]", "title": "NASA\u2019s Perseverance Views Layered Slopes of \u2018Singing Canyon\u2019"}, {"collected_at": "2026-12-09T08:21:04.849548", "link": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/", "matched_entities": {}, "published": "2026-12-08T18:00:51", "published_at": "2026-12-08T18:00:51", "source": "NASA News RSS", "summary": "Summary Results from the first six months of NASA\u2019s IMAP (Interstellar Mapping and Acceleration Probe) mission reveal new structures and details about the shape of the heliosphere \u2014 the giant, windsock-shaped bubble created by the Sun that protects our solar system from DNA-damaging radiation and particles that fills the cosmos. \u201cThe IMAP mission is giving [\u2026]", "title": "NASA\u2019s IMAP Reveals New Structures at Solar System\u2019s Edge"}, {"collected_at": "2026-12-09T08:21:04.849548", "link": "https://science.nasa.gov/photojournal/nasas-perseverance-views-boulder-strewn-idubi-region/", "matched_entities": {}, "published": "2026-12-08T17:50:34", "published_at": "2026-12-08T17:50:34", "source": "NASA News RSS", "summary": "Description NASA\u2019s Perseverance Mars\u00a0rover captured this mosaic looking toward a rocky area nicknamed \u201cIdubi.\u201d The composite was generated using 88 images taken by the rover\u2019s Mastcam-Z instrument on Feb. 5, 2026, the 1,764th Martian day, or sol, of the mission. This is an enhanced-color version, which had its color bands processed to improve visual contrast [\u2026]", "title": "NASA\u2019s Perseverance Views Boulder-Strewn \u2018Idubi\u2019 Region"}, {"collected_at": "2026-12-09T08:21:04.849548", "link": "https://science.nasa.gov/photojournal/perseverance-captures-close-up-of-mafotini-impact-breccia/", "matched_entities": {}, "published": "2026-12-08T17:49:50", "published_at": "2026-12-08T17:49:50", "source": "NASA News RSS", "summary": "Description NASA\u2019s Perseverance Mars rover captured this close-up view of a rock target nicknamed \u201cMafotini\u201d on Oct. 4, 2026, the 1,999th Martian day, or sol, of the mission. The image was taken by the WATSON (Wide Angle Topographic Sensor for Operations and eNgineering) camera mounted on the turret at the end of the rover\u2019s 7-foot-long [\u2026]", "title": "Perseverance Captures Close-Up of \u2018Mafotini\u2019 Impact Breccia"}, {"collected_at": "2026-12-08T08:54:15.351767", "link": "https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/", "matched_entities": {}, "published": "2026-12-08T08:16:43", "published_at": "2026-12-08T08:16:43", "source": "NASA News RSS", "summary": "APOD Science APOD APOD: 2026 December 8 \u2013\u2026 Today\u2019s APOD Archive Submissions Index Search Calendar RSS Education About Discuss \u00a0 APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Carina Nebula Complex [\u2026]", "title": "APOD: 2026 December 8 \u2013 Carina Nebula Complex from Roman Space Telescope"}, {"collected_at": "2026-12-08T08:54:15.351767", "link": "https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/", "matched_entities": {}, "published": "2026-12-07T23:12:16", "published_at": "2026-12-07T23:12:16", "source": "NASA News RSS", "summary": "NASA administrator Jared Isaacman presents one of the first images from NASA\u2019s Nancy Grace Roman Space Telescope to the American Geophysical Union (AGU) audience in this Dec. 7, 2026, photo. The billion-pixel image of the Carina Nebula shows how Roman can obtain some of the largest and most detailed views yet of celestial scenes in [\u2026]", "title": "NASA\u2019s Roman Space Telescope First Images Revealed"}, {"collected_at": "2026-12-08T08:54:15.351767", "link": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/", "matched_entities": {}, "published": "2026-12-07T20:37:09", "published_at": "2026-12-07T20:37:09", "source": "NASA News RSS", "summary": "Seven new views from NASA\u2019s Nancy Grace Roman Space Telescope showcase the power of rapidly surveying the universe in high resolution and prove new technologies that ultimately will be used to directly image planets outside our solar system. These first images were unveiled Monday at the American Geophysical Union Annual Meeting in San Francisco. \u201cThe [\u2026]", "title": "NASA Releases First Images From Nancy Grace Roman Space Telescope"}, {"collected_at": "2026-12-08T08:54:15.351767", "link": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-image-of-orion-nebula-showcases-widespread-star-birth/", "matched_entities": {}, "published": "2026-12-07T20:36:30", "published_at": "2026-12-07T20:36:30", "source": "NASA News RSS", "summary": "Explore Roman\u2019s Orion image to learn how the observatory extends the patchwork of small, high-res windows from previous telescopes over the entire nebula, revealing more of the star factory\u2019s cosmic ecosystem with crisp detail.", "title": "NASA\u2019s Roman Image of Orion Nebula Showcases Widespread Star Birth"}, {"collected_at": "2026-12-08T08:54:15.351767", "link": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/", "matched_entities": {}, "published": "2026-12-07T20:36:13", "published_at": "2026-12-07T20:36:13", "source": "NASA News RSS", "summary": "A new image from NASA\u2019s Nancy Grace Roman Space Telescope showcases a large chunk of the band of the Milky Way, our edge-on view of our own spiral galaxy. The mosaic released Monday is a snapshot of future Milky Way movies Roman will make on the hunt for a dizzying array of planets.", "title": "NASA\u2019s Roman Reveals Milky Way Heart, Home of Monster Black Hole"}, {"collected_at": "2026-12-08T08:54:15.351767", "link": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-cosmic-confetti-sprinkled-in-distant-galaxy-cluster/", "matched_entities": {}, "published": "2026-12-07T20:34:40", "published_at": "2026-12-07T20:34:40", "source": "NASA News RSS", "summary": "With just a single snapshot, Roman revealed an incredibly rich new view of Abell 3128, a cluster of galaxies over 800 million light-years away.", "title": "NASA\u2019s Roman Reveals Cosmic Confetti Sprinkled in Distant Galaxy Cluster"}, {"collected_at": "2026-12-08T08:54:15.351767", "link": "https://science.nasa.gov/missions/roman-space-telescope/in-single-new-image-nasas-roman-captures-galaxy-in-flux/", "matched_entities": {}, "published": "2026-12-07T20:32:40", "published_at": "2026-12-07T20:32:40", "source": "NASA News RSS", "summary": "On the outskirts of the Fornax Cluster, a new member galaxy shows signs of a turbulent move into the cosmic neighborhood in this Roman image.", "title": "In Single New Image, NASA\u2019s Roman Captures Galaxy in Flux"}, {"collected_at": "2026-12-08T08:54:15.351767", "link": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-successfully-masks-glare-of-nearby-star-beta-carinae/", "matched_entities": {}, "published": "2026-12-07T20:31:28", "published_at": "2026-12-07T20:31:28", "source": "NASA News RSS", "summary": "See a display of the starlight suppressing prowess from NASA\u2019s Nancy Grace Roman Space Telescope. Using the Coronagraph Instrument, astronomers cancelled out nearly all of the light from nearby star Beta Carinae.", "title": "NASA\u2019s Roman Successfully Masks Glare of Nearby Star Beta Carinae"}, {"collected_at": "2026-12-08T08:54:15.351767", "link": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-captures-oddball-stars-blinking-in-large-magellanic-cloud/", "matched_entities": {}, "published": "2026-12-07T20:31:11", "published_at": "2026-12-07T20:31:11", "source": "NASA News RSS", "summary": "The Large Magellanic Cloud, imaged here by NASA\u2019s Nancy Grace Roman Space Telescope, is a satellite galaxy of our Milky Way. The Roman team targeted it for calibration purposes, and then spent a little extra observation time to reveal its dense \u201cbar\u201d of stars in all its glory.", "title": "NASA\u2019s Roman Captures Oddball Stars Blinking in Large Magellanic Cloud"}, {"collected_at": "2026-12-08T08:54:15.351767", "link": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-sees-stellar-melting-pot-in-carina-nebula-complex/", "matched_entities": {}, "published": "2026-12-07T20:30:27", "published_at": "2026-12-07T20:30:27", "source": "NASA News RSS", "summary": "Explore this billion-pixel image taken by NASA\u2019s Nancy Grace Roman Space Telescope, capturing a star-studded section of the Carina Nebula Complex. Roman assembled this high-resolution mini mosaic in just 9 hours.", "title": "NASA\u2019s Roman Sees Stellar Melting Pot in Carina Nebula Complex"}, {"collected_at": "2026-12-07T04:58:48.314408", "link": "https://science.nasa.gov/image-article/apod-2026-december-6-parker-sounds-of-the-solar-wind/", "matched_entities": {}, "published": "2026-12-06T05:05:00", "published_at": "2026-12-06T05:05:00", "source": "NASA News RSS", "summary": "APOD Science APOD APOD: 2026 December 6: Parker:\u2026 Today\u2019s APOD Archive Submissions Index Search Calendar RSS Education About Discuss \u00a0 APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. To view this [\u2026]", "title": "APOD: 2026 December 6: Parker: Sounds of the Solar Wind"}, {"collected_at": "2026-12-07T04:58:48.314408", "link": "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/", "matched_entities": {}, "published": "2026-12-05T05:05:00", "published_at": "2026-12-05T05:05:00", "source": "NASA News RSS", "summary": "APOD Science APOD APOD: 2026 December 5 \u2013\u2026 Today\u2019s APOD Archive Submissions Index Search Calendar RSS Education About Discuss \u00a0 APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. MESSENGER\u2019s First Day [\u2026]", "title": "APOD: 2026 December 5 \u2013 MESSENGER\u2019s First Day"}, {"collected_at": "2026-12-07T04:58:48.314408", "link": "https://science.nasa.gov/blog/sols-5091-5096-the-little-camera-that-could/", "matched_entities": {}, "published": "2026-12-05T00:20:06", "published_at": "2026-12-05T00:20:06", "source": "NASA News RSS", "summary": "Written by Michelle Minitti, MAHLI Deputy Principal Investigator Earth planning date: Friday, Dec. 4, 2026 When Curiosity descended into Gale Crater more than 14 years ago, a small camera on the underbelly of the rover \u2014 the Mars Descent Imager (MARDI) \u2014 was tasked with creating a movie of the descent. From the time the [\u2026]", "title": "Sols 5091-5096: The Little Camera That Could"}, {"collected_at": "2026-12-07T04:58:48.314408", "link": "https://www.nasa.gov/image-article/artemis-iii-crew-inspects-orion/", "matched_entities": {}, "published": "2026-12-04T17:19:39", "published_at": "2026-12-04T17:19:39", "source": "NASA News RSS", "summary": "In this Nov. 17, 2026, photo, NASA astronauts Randy Bresnick (left) and Frank Rubio (middle left), ESA (European Space Agency) astronaut Luca Parmitano (middle right), and NASA astronaut Andre Douglas (right) smile as they inspect an Orion spacecraft window panel. During the Artemis III mission, the crew members will conduct critical rendezvous and docking tests [\u2026]", "title": "Artemis III Crew Inspects Orion"}, {"collected_at": "2026-12-07T04:58:48.314408", "link": "https://www.nasa.gov/news-release/nasa-italy-to-provide-update-on-moon-base-plans/", "matched_entities": {}, "published": "2026-12-04T15:22:27", "published_at": "2026-12-04T15:22:27", "source": "NASA News RSS", "summary": "NASA will participate in Italian Space Day, hosted by the Embassy of Italy in Washington on Tuesday, Dec. 8, to share progress toward a sustained presence on the lunar surface with international and commercial partners. The agency\u2019s delegation, led by NASA Administrator Jared Isaacman, will take part in the following activities during the day (all [\u2026]", "title": "NASA, Italy to Provide Update on Moon Base Plans"}, {"collected_at": "2026-12-07T04:58:48.314408", "link": "https://www.nasa.gov/technology/space-comms/nasa-volunteers-tracked-artemis-ii-could-help-future-missions/", "matched_entities": {}, "published": "2026-12-04T15:01:22", "published_at": "2026-12-04T15:01:22", "source": "NASA News RSS", "summary": "As NASA prepares for future Artemis missions and a sustained human presence on the Moon, the agency is evaluating new ways to expand the capabilities that keep spacecraft connected to Earth. An analysis of data collected during the Artemis II volunteer tracking campaign shows organizations around the world can successfully track crewed spacecraft traveling beyond [\u2026]", "title": "NASA Volunteers Tracked Artemis II, Could Help Future Missions"}, {"collected_at": "2026-12-07T04:58:48.314408", "link": "https://science.nasa.gov/image-article/apod-2026-december-4-northern-mercury-from-bepicolombo/", "matched_entities": {}, "published": "2026-12-04T05:05:00", "published_at": "2026-12-04T05:05:00", "source": "NASA News RSS", "summary": "APOD Science APOD APOD: 2026 December 4 \u2013\u2026 Today\u2019s APOD Archive Submissions Index Search Calendar RSS Education About Discuss \u00a0 APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Northern Mercury from [\u2026]", "title": "APOD: 2026 December 4 \u2013 Northern Mercury from BepiColombo"}, {"collected_at": "2026-12-07T04:58:48.314408", "link": "https://science.nasa.gov/earth/earth-observatory/major-storm-soaks-southern-california/", "matched_entities": {}, "published": "2026-12-04T05:01:00", "published_at": "2026-12-04T05:01:00", "source": "NASA News RSS", "summary": "A low-pressure system intensified over record-warm coastal waters and delivered extreme rainfall to coastal, mountain, and desert regions.", "title": "Major Storm Soaks Southern California"}, {"collected_at": "2026-12-07T04:58:48.314408", "link": "https://www.nasa.gov/news-release/nasa-head-of-human-spaceflight-lori-glaze-to-retire-after-19-years/", "matched_entities": {}, "published": "2026-12-03T21:14:28", "published_at": "2026-12-03T21:14:28", "source": "NASA News RSS", "summary": "Dr. Lori Glaze, associate administrator for the Human Spaceflight Mission Directorate (HSMD) at NASA Headquarters in Washington, will retire, effective Thursday, Dec. 31. She has served the agency for more than 19 years. Glaze has led NASA\u2019s human spaceflight endeavors during a pivotal time for the nation, as NASA returned Americans to the lunar environment [\u2026]", "title": "NASA Head of Human Spaceflight Lori Glaze to Retire After 19 Years"}, {"collected_at": "2026-12-07T04:58:48.314408", "link": "https://science.nasa.gov/earth/pixels-parcels-managing-new-mexicos-water-with-landsat/", "matched_entities": {}, "published": "2026-12-03T19:27:00", "published_at": "2026-12-03T19:27:00", "source": "NASA News RSS", "summary": "When water is scarce, knowing exactly how it\u2019s been used can make all the difference.", "title": "Pixels \u0026 Parcels \u2013 Managing New Mexico\u2019s Water with Landsat"}, {"collected_at": "2026-12-06T04:41:00.605817", "link": "https://www.nasa.gov/general/first-portion-nasa-hybrid-jet-engine-project/", "matched_entities": {}, "published": "2026-12-03T18:00:00", "published_at": "2026-12-03T18:00:00", "source": "NASA News RSS", "summary": "For years, NASA has worked with industry partners to enable a hybrid aircraft engine that runs more efficiently than modern best-in-class engines. Now, with the work at the halfway point, NASA is entering a new phase of its push to bring the technology to market as quickly as possible. When it launched roughly five years [\u2026]", "title": "First Portion of NASA Hybrid Jet Engine Project Yields Successes"}, {"collected_at": "2026-12-05T05:00:02.196122", "link": "https://www.nasa.gov/centers-and-facilities/armstrong/i-am-artemis-patricia-ortiz/", "matched_entities": {}, "published": "2026-12-03T17:00:00", "published_at": "2026-12-03T17:00:00", "source": "NASA News RSS", "summary": "When the Orion capsule reentered Earth\u2019s atmosphere during the historic Artemis II test flight, Patricia Ortiz was focused on the heat shield. Her team designed a system to collect shock-layer radiation data during atmospheric entry, helping improve astronaut safety for future missions. Ortiz is acting chief of Space Projects and Partnerships at NASA\u2019s Armstrong Flight [\u2026]", "title": "I Am Artemis: Patricia Ortiz"}, {"collected_at": "2026-12-04T11:54:48.414383", "link": "https://www.nasa.gov/image-article/astronaut-installs-irosa/", "matched_entities": {}, "published": "2026-12-03T15:40:36", "published_at": "2026-12-03T15:40:36", "source": "NASA News RSS", "summary": "NASA astronaut Anil Menon installs an undeployed International Space Station Roll-Out Solar Array (IROSA) panel on the station\u2019s exterior in this Nov. 5. 2026, photo. This final IROSA, in conjunction with seven others, increases the orbital lab\u2019s available power for research and operations by more than 160kW. Image credit: CSA/Joshua Kutryk", "title": "Astronaut Installs IROSA"}]</script>
+  <script id="entities-data" type="application/json">{}</script>
+
+  <!-- Chart.js: local first, CDN fallback -->
+  <script src="static/chart.min.js"></script>
+  <script>
+    if (typeof Chart === 'undefined') {
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js';
+      document.head.appendChild(s);
+    }
+  </script>
+  <script>
+    /* === CSV Export === */
+    function exportCSV() {
+      var data = window.__filteredArticles || readJson("articles-data", []);
+      if (!data.length) { alert("No data to export"); return; }
+      var BOM = "\uFEFF";
+      var headers = ["Title","Source","Published","Summary","Entities","Link"];
+      var rows = [headers.join(",")];
+      for (var i = 0; i < data.length; i++) {
+        var a = data[i];
+        var ents = "";
+        if (a.matched_entities) {
+          ents = Object.entries(a.matched_entities).map(function(e) {
+            return e[0] + ": " + (Array.isArray(e[1]) ? e[1].join(", ") : e[1]);
+          }).join("; ");
+        }
+        var pub = a.published_at || a.published || "";
+        if (pub) { var d = new Date(String(pub)); if (!isNaN(d.getTime())) pub = d.toISOString().slice(0,10); }
+        rows.push([
+          csvEsc(a.title || ""), csvEsc(a.source || ""), csvEsc(String(pub)),
+          csvEsc(a.summary || ""), csvEsc(ents), csvEsc(a.link || "")
+        ].join(","));
+      }
+      var csv = BOM + rows.join("\n");
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var el = document.createElement("a");
+      var title = document.querySelector(".header__title");
+      var catName = title ? title.textContent.trim().replace(/\s+/g, "_") : "report";
+      var dateStr = new Date().toISOString().slice(0,10);
+      el.href = url; el.download = catName + "_report_" + dateStr + ".csv";
+      document.body.appendChild(el); el.click(); document.body.removeChild(el);
+      URL.revokeObjectURL(url);
+    }
+    function csvEsc(s) {
+      if (s == null) return '""';
+      s = String(s);
+      if (s.indexOf(",") >= 0 || s.indexOf('"') >= 0 || s.indexOf("\n") >= 0)
+        return '"' + s.replace(/"/g, '""') + '"';
+      return s;
+    }
+
+    /* === Filter Logic === */
+    function readJson(id, fallback) {
+      var el = document.getElementById(id);
+      if (!el) return fallback;
+      var txt = (el.textContent || "").trim();
+      if (!txt) return fallback;
+      try { return JSON.parse(txt); } catch (e) { return fallback; }
+    }
+
+    var _allArticles = readJson("articles-data", []);
+    window.__filteredArticles = _allArticles;
+    var _filterTimer = null;
+
+    function populateFilters() {
+      var entitySet = new Set(), sourceSet = new Set();
+      for (var i = 0; i < _allArticles.length; i++) {
+        var a = _allArticles[i];
+        if (a.source) sourceSet.add(a.source);
+        if (a.matched_entities) {
+          Object.keys(a.matched_entities).forEach(function(e) { entitySet.add(e); });
+        }
+      }
+      var eSelect = document.getElementById("filter-entity");
+      entitySet.forEach(function(e) {
+        var opt = document.createElement("option"); opt.value = e; opt.textContent = e;
+        eSelect.appendChild(opt);
+      });
+      var sSelect = document.getElementById("filter-source");
+      sourceSet.forEach(function(s) {
+        var opt = document.createElement("option"); opt.value = s; opt.textContent = s;
+        sSelect.appendChild(opt);
+      });
+    }
+
+    function getArticleDateForFilter(a) {
+      var v = a && (a.published_at || a.published || a.date || a.datetime);
+      if (!v) return null;
+      var d = new Date(String(v));
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    function applyFilters() {
+      var entity = document.getElementById("filter-entity").value;
+      var source = document.getElementById("filter-source").value;
+      var dateFrom = document.getElementById("filter-date-from").value;
+      var dateTo = document.getElementById("filter-date-to").value;
+      var search = document.getElementById("filter-search").value.toLowerCase().trim();
+
+      var fromDate = dateFrom ? new Date(dateFrom + "T00:00:00") : null;
+      var toDate = dateTo ? new Date(dateTo + "T23:59:59") : null;
+
+      var filtered = _allArticles.filter(function(a) {
+        if (entity && !(a.matched_entities && a.matched_entities[entity])) return false;
+        if (source && a.source !== source) return false;
+        if (fromDate || toDate) {
+          var d = getArticleDateForFilter(a);
+          if (d) {
+            if (fromDate && d < fromDate) return false;
+            if (toDate && d > toDate) return false;
+          }
+        }
+        if (search) {
+          var title = (a.title || "").toLowerCase();
+          var summary = (a.summary || "").toLowerCase();
+          if (title.indexOf(search) < 0 && summary.indexOf(search) < 0) return false;
+        }
+        return true;
+      });
+
+      window.__filteredArticles = filtered;
+      updateArticleDisplay(filtered);
+      rebuildCharts(filtered);
+
+      var statusEl = document.getElementById("filter-status");
+      var clearBtn = document.getElementById("filter-clear");
+      var hasFilters = entity || source || dateFrom || dateTo || search;
+      if (hasFilters) {
+        statusEl.textContent = "Showing " + filtered.length + " of " + _allArticles.length + " articles";
+        clearBtn.style.display = "inline";
+      } else {
+        statusEl.textContent = "";
+        clearBtn.style.display = "none";
+      }
+      var csvBtn = document.getElementById("btn-csv");
+      if (csvBtn) csvBtn.disabled = filtered.length === 0;
+    }
+
+    function clearFilters() {
+      document.getElementById("filter-entity").value = "";
+      document.getElementById("filter-source").value = "";
+      document.getElementById("filter-date-from").value = "";
+      document.getElementById("filter-date-to").value = "";
+      document.getElementById("filter-search").value = "";
+      applyFilters();
+    }
+
+    function updateArticleDisplay(filtered) {
+      var container = document.getElementById("articles-list");
+      if (!container) return;
+      var filteredLinks = new Set(filtered.map(function(a) { return a.link; }));
+      var cards = container.querySelectorAll(".article-card");
+      for (var i = 0; i < cards.length; i++) {
+        var link = cards[i].querySelector("a");
+        if (link) {
+          cards[i].style.display = filteredLinks.has(link.href) ? "" : "none";
+        }
+      }
+      var empty = container.querySelector(".empty-state");
+      if (empty) {
+        empty.style.display = (filtered.length === 0 && _allArticles.length > 0) ? "" : "none";
+        if (filtered.length === 0 && _allArticles.length > 0) {
+          var msg = empty.querySelector(".empty-state__message");
+          if (msg) msg.textContent = "No articles match your current filters. Try adjusting or clearing them.";
+        }
+      }
+    }
+
+    /* Chart instances for rebuilding */
+    var _chartInstances = {};
+
+    function rebuildCharts(data) {
+      Object.keys(_chartInstances).forEach(function(id) {
+        if (_chartInstances[id]) _chartInstances[id].destroy();
+      });
+      _chartInstances = {};
+      buildAllCharts(data);
+    }
+
+    /* Attach filter events */
+    document.addEventListener("DOMContentLoaded", function() {
+      populateFilters();
+      ["filter-entity", "filter-source", "filter-date-from", "filter-date-to"].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener("change", applyFilters);
+      });
+      var searchEl = document.getElementById("filter-search");
+      if (searchEl) {
+        searchEl.addEventListener("input", function() {
+          clearTimeout(_filterTimer);
+          _filterTimer = setTimeout(applyFilters, 300);
+        });
+      }
+    });
+  </script>
+  <script>
+    (function () {
+      function readJson(id, fallback) {
+        var el = document.getElementById(id);
+        if (!el) return fallback;
+        var txt = (el.textContent || "").trim();
+        if (!txt) return fallback;
+        try { return JSON.parse(txt); } catch (e) { return fallback; }
+      }
+
+      var articles = readJson("articles-data", []);
+      var entityCountsRaw = readJson("entities-data", {});
+
+      function normalizeEntityPairs(raw) {
+        if (!raw) return [];
+        if (Array.isArray(raw)) {
+          if (raw.length && Array.isArray(raw[0]) && raw[0].length >= 2)
+            return raw.map(function(p) { return [String(p[0]), Number(p[1]) || 0]; });
+          if (raw.length && typeof raw[0] === "object")
+            return raw.map(function(o) { return [String(o.name || o.entity || ""), Number(o.count || o.value || 0) || 0]; }).filter(function(p) { return p[0]; });
+          return [];
+        }
+        if (typeof raw === "object")
+          return Object.entries(raw).map(function(e) { return [String(e[0]), Number(e[1]) || 0]; });
+        return [];
+      }
+
+      function getArticleDate(a) {
+        var v = a && (a.published_at || a.published || a.date || a.datetime || a.publishedAt);
+        if (!v) return null;
+        var s = String(v);
+        var direct = new Date(s);
+        if (!isNaN(direct.getTime())) return direct;
+        var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (m) { var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])); if (!isNaN(d.getTime())) return d; }
+        return null;
+      }
+
+      function toDayKey(d) {
+        var y = d.getFullYear();
+        var mo = String(d.getMonth() + 1).padStart(2, "0");
+        var day = String(d.getDate()).padStart(2, "0");
+        return y + "-" + mo + "-" + day;
+      }
+
+      function buildTimeline(items) {
+        var map = new Map();
+        for (var i = 0; i < items.length; i++) {
+          var d = getArticleDate(items[i]);
+          if (!d) continue;
+          var k = toDayKey(d);
+          map.set(k, (map.get(k) || 0) + 1);
+        }
+        var keys = Array.from(map.keys()).sort();
+        return { labels: keys, values: keys.map(function(k) { return map.get(k) || 0; }) };
+      }
+
+      function buildSources(items) {
+        var map = new Map();
+        for (var i = 0; i < items.length; i++) {
+          var s = (items[i] && items[i].source) ? String(items[i].source).trim() : "unknown";
+          var key = s || "unknown";
+          map.set(key, (map.get(key) || 0) + 1);
+        }
+        var pairs = Array.from(map.entries()).sort(function(a, b) { return b[1] - a[1]; });
+        var top = pairs.slice(0, 10);
+        var rest = pairs.slice(10).reduce(function(acc, p) { return acc + p[1]; }, 0);
+        var labels = top.map(function(p) { return p[0]; });
+        var values = top.map(function(p) { return p[1]; });
+        if (rest > 0) { labels.push("other"); values.push(rest); }
+        return { labels: labels, values: values };
+      }
+
+      function palette(n) {
+        var base = [
+          "rgba(51,214,197,.86)", "rgba(25,167,195,.78)", "rgba(246,200,76,.86)",
+          "rgba(120,162,255,.78)", "rgba(255,91,110,.74)", "rgba(160,118,255,.70)",
+          "rgba(95,222,132,.70)", "rgba(255,154,74,.70)"
+        ];
+        var out = [];
+        for (var i = 0; i < n; i++) out.push(base[i % base.length]);
+        return out;
+      }
+
+      function buildFreshness(items) {
+        var lagBuckets = { "0-1h": 0, "1-6h": 0, "6-24h": 0, "1-3d": 0, "3-7d": 0, "7d+": 0 };
+        for (var i = 0; i < items.length; i++) {
+          var a = items[i];
+          var pubStr = a && (a.published_at || a.published);
+          var collStr = a && a.collected_at;
+          if (!pubStr || !collStr) continue;
+          var pubDate = new Date(String(pubStr));
+          var collDate = new Date(String(collStr));
+          if (isNaN(pubDate.getTime()) || isNaN(collDate.getTime())) continue;
+          var lagHours = (collDate.getTime() - pubDate.getTime()) / (1000 * 60 * 60);
+          if (lagHours < 1) lagBuckets["0-1h"]++;
+          else if (lagHours < 6) lagBuckets["1-6h"]++;
+          else if (lagHours < 24) lagBuckets["6-24h"]++;
+          else if (lagHours < 72) lagBuckets["1-3d"]++;
+          else if (lagHours < 168) lagBuckets["3-7d"]++;
+          else lagBuckets["7d+"]++;
+        }
+        return { labels: Object.keys(lagBuckets), values: Object.values(lagBuckets) };
+      }
+
+      function buildEntityRate(items) {
+        var w = 0, wo = 0;
+        for (var i = 0; i < items.length; i++) {
+          var ents = items[i] && items[i].matched_entities;
+          if (ents && Object.keys(ents).length > 0) w++; else wo++;
+        }
+        return { with: w, without: wo };
+      }
+
+      function buildSourceHealth(items) {
+        var map = new Map();
+        for (var i = 0; i < items.length; i++) {
+          var s = (items[i] && items[i].source) ? String(items[i].source).trim() : "unknown";
+          map.set(s || "unknown", (map.get(s || "unknown") || 0) + 1);
+        }
+        var pairs = Array.from(map.entries()).sort(function(a, b) { return b[1] - a[1]; });
+        return { labels: pairs.map(function(p) { return p[0]; }), values: pairs.map(function(p) { return p[1]; }) };
+      }
+
+      if (!window.Chart) return;
+      Chart.defaults.color = "rgba(244,244,247,.76)";
+      Chart.defaults.borderColor = "rgba(244,244,247,.14)";
+      Chart.defaults.font.family = '"Pretendard Variable","Pretendard",system-ui,-apple-system,Segoe UI,sans-serif';
+      Chart.defaults.plugins.legend.labels.color = "rgba(244,244,247,.72)";
+      window.buildAllCharts = function(filteredData) {
+        if (filteredData) articles = filteredData;
+
+      var entityPairs = normalizeEntityPairs(entityCountsRaw)
+        .filter(function(p) { return p[0] && Number.isFinite(p[1]); })
+        .sort(function(a, b) { return b[1] - a[1]; })
+        .slice(0, 12);
+      var timeline = buildTimeline(articles);
+      var sources = buildSources(articles);
+
+      // 1. Entity Distribution (bar)
+      var ec = document.getElementById("chartEntities");
+      if (ec && entityPairs.length) {
+        new Chart(ec.getContext("2d"), {
+          type: "bar",
+          data: { labels: entityPairs.map(function(p){return p[0];}), datasets: [{ label: "count", data: entityPairs.map(function(p){return p[1];}), backgroundColor: "rgba(51,214,197,.35)", borderColor: "rgba(51,214,197,.72)", borderWidth: 1.2, borderRadius: 8 }] },
+          options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+        });
+      }
+
+      // 2. Timeline (line)
+      var tc = document.getElementById("chartTimeline");
+      if (tc && timeline.labels.length) {
+        new Chart(tc.getContext("2d"), {
+          type: "line",
+          data: { labels: timeline.labels, datasets: [{ label: "articles/day", data: timeline.values, tension: 0.3, fill: true, borderColor: "rgba(246,200,76,.84)", backgroundColor: "rgba(246,200,76,.15)", pointRadius: 3, pointBackgroundColor: "rgba(246,200,76,.84)" }] },
+          options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+        });
+      }
+
+      // 3. Source Distribution (doughnut)
+      var sc = document.getElementById("chartSources");
+      if (sc && sources.labels.length) {
+        var cols = palette(sources.labels.length);
+        new Chart(sc.getContext("2d"), {
+          type: "doughnut",
+          data: { labels: sources.labels, datasets: [{ label: "articles", data: sources.values, backgroundColor: cols.map(function(c){return c.replace(/[\d.]+\)$/,".35)");}), borderColor: cols.map(function(c){return c.replace(/[\d.]+\)$/,".80)");}), borderWidth: 1.2 }] },
+          options: { cutout: "62%", plugins: { legend: { position: "bottom" } } }
+        });
+      }
+
+      // 4. Data Freshness (bar)
+      var freshnessData = buildFreshness(articles);
+      var fc = document.getElementById("chartFreshness");
+      if (fc && freshnessData.labels.length) {
+        new Chart(fc.getContext("2d"), {
+          type: "bar",
+          data: { labels: freshnessData.labels, datasets: [{ label: "articles", data: freshnessData.values, backgroundColor: "rgba(120,162,255,.35)", borderColor: "rgba(120,162,255,.72)", borderWidth: 1.2, borderRadius: 8 }] },
+          options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+        });
+      }
+
+      // 5. Entity Extraction Rate (doughnut with center %)
+      var erd = buildEntityRate(articles);
+      var erc = document.getElementById("chartEntityRate");
+      if (erc) {
+        var total = erd.with + erd.without;
+        var pct = total > 0 ? Math.round((erd.with / total) * 100) : 0;
+        var centerPlugin = {
+          id: "textCenter",
+          beforeDatasetsDraw: function(c) {
+            var w = c.chartArea.width, h = c.chartArea.height;
+            var x = c.chartArea.left + w / 2, y = c.chartArea.top + h / 2;
+            c.ctx.save();
+            c.ctx.font = "bold 24px sans-serif";
+            c.ctx.fillStyle = "rgba(244,244,247,.82)";
+            c.ctx.textAlign = "center";
+            c.ctx.textBaseline = "middle";
+            c.ctx.fillText(pct + "%", x, y);
+            c.ctx.restore();
+          }
+        };
+        new Chart(erc.getContext("2d"), {
+          type: "doughnut",
+          data: { labels: ["With entities", "Without entities"], datasets: [{ data: [erd.with, erd.without], backgroundColor: ["rgba(95,222,132,.35)", "rgba(255,91,110,.35)"], borderColor: ["rgba(95,222,132,.80)", "rgba(255,91,110,.80)"], borderWidth: 1.2 }] },
+          options: { cutout: "62%", plugins: { legend: { position: "bottom" }, tooltip: { enabled: true } } },
+          plugins: [centerPlugin]
+        });
+      }
+
+      // 6. Source Health (horizontal bar)
+      var shd = buildSourceHealth(articles);
+      var shc = document.getElementById("chartSourceHealth");
+      if (shc && shd.labels.length) {
+        var shCols = palette(shd.labels.length);
+        new Chart(shc.getContext("2d"), {
+          type: "bar",
+          data: { labels: shd.labels, datasets: [{ label: "articles", data: shd.values, backgroundColor: shCols.map(function(c){return c.replace(/[\d.]+\)$/,".35)");}), borderColor: shCols.map(function(c){return c.replace(/[\d.]+\)$/,".80)");}), borderWidth: 1.2, borderRadius: 8 }] },
+          options: { indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
+        });
+      }
+      };
+      window.buildAllCharts(articles);
+    })();
+  </script>
+</body>
+</html>
